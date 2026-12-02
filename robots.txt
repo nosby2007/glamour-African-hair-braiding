@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://glamourhair2024.com/sitemap.xml
+Disallow: /admin.html
+Sitemap: https://nosby2007.github.io/glamour-African-hair-braiding/sitemap.xml
