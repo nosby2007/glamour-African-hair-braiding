@@ -56,6 +56,7 @@ async function loadTestimonials() {
   if (!root) return;
   try {
     const snap = await getDocs(query(collection(db, COLLECTIONS.testimonials), where('approved', '==', true)));
+    if (snap.empty) return; // keep the default card in the page
     root.innerHTML = '';
     snap.forEach((doc) => {
       const t = doc.data();
@@ -68,7 +69,6 @@ async function loadTestimonials() {
       card.append(text, cite);
       root.append(card);
     });
-    if (snap.empty) root.innerHTML = '<p class="muted">Client testimonials will appear here after approval.</p>';
   } catch (err) { console.warn('Testimonials not available yet', err); }
 }
 

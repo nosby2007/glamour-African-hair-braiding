@@ -11,6 +11,16 @@ Fast, mobile-first local SEO website for Glamour African Hair Braiding.
 - robots.txt and sitemap.xml
 - No build step required
 
+## Editing styles, prices and photos
+
+Pages are generated from `tools/site.json` (styles, prices, descriptions, photos, contact details) by `tools/build.py`:
+
+```bash
+python3 tools/build.py   # rewrites index, services, gallery, contact and one page per style
+```
+
+Commit the generated HTML with the JSON. Each style links to online booking with `?style=<name>`, which preselects the matching service on the InnovaCare booking page.
+
 ## Preview locally
 Open `index.html` in a browser, or run:
 
