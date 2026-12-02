@@ -31,7 +31,8 @@ Then visit http://localhost:8080.
 - Glamour African Hair Braiding
 - 211 Rusty Plow Ln, Perry, GA 31069
 - (478) 960-0406
-- Current online booking/services page: https://glamourhair2024.com/services
+- Online booking (InnovaCare / InnovaTax business page): https://innovacaresoftware.com/business/glamour-african-hair-braiding/book
+  Confirmations, reminders, feedback requests and rebooking emails are sent by that platform.
 
 ## Deployment
 This static site can deploy on GitHub Pages, Cloudflare Pages, Netlify, Firebase Hosting, or any standard web host.
