@@ -265,3 +265,10 @@ p{margin:0 0 1em}
 .review-invite h3{font-size:30px;margin-bottom:10px}
 .review-invite .btn{margin:8px 8px 0 0}
 .style-card-big{display:flex;flex-direction:column}.style-card-big .style-photo{flex:1;height:auto}
+
+/* WhatsApp */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:45;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#25d366;color:#08331a;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.22);transition:transform .15s ease}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:20px;height:20px}
+.btn-icon{flex:0 0 52px!important;padding:13px!important}
+@media (max-width:640px){.wa-float{display:none}}

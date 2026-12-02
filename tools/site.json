@@ -9,11 +9,17 @@
   "city": "Perry",
   "state": "GA",
   "zip": "31069",
-  "areas": ["Perry", "Warner Robins", "Kathleen", "Fort Valley", "Middle Georgia"],
+  "areas": [
+    "Perry",
+    "Warner Robins",
+    "Kathleen",
+    "Fort Valley",
+    "Middle Georgia"
+  ],
   "google": {
     "rating": "4.7",
     "count": 11,
-    "profile": "https://www.google.com/maps/search/?api=1&query=Glamour+African+Hair+braiding+Perry+GA&query_place_id=ChIJ_YbvxpPh84gROfKMBHfpXgk",
+    "profile": "https://maps.app.goo.gl/PbKmKxbd9aKUGxjB8",
     "review": "https://search.google.com/local/writereview?placeid=ChIJ_YbvxpPh84gROfKMBHfpXgk"
   },
   "cdn": "https://res.cloudinary.com/phc9eqhh/image/upload/",
@@ -32,52 +38,93 @@
   "video": "https://res.cloudinary.com/phc9eqhh/video/upload/q_auto/v1788793662/IMG_4079.mp4",
   "styles": [
     {
-      "slug": "knotless-braids", "name": "Boho Knotless", "title": "Boho knotless braids", "price": 220, "photo": 3, "featured": true,
+      "slug": "knotless-braids",
+      "name": "Boho Knotless",
+      "title": "Boho knotless braids",
+      "price": 220,
+      "photo": 3,
+      "featured": true,
       "short": "Soft knotless braids finished with flowing curls for a light, relaxed boho look.",
       "what": "Knotless braids start with your natural hair at the root and add braiding hair gradually, so there is no knot at the base. The result is flatter, lighter at the scalp and gentler on your edges. For the boho version, curly pieces are left out along the length for a soft, undone finish.",
       "care": "Sleep in a satin scarf or bonnet, keep your scalp moisturized with a light oil, and refresh the curls with a little water or mousse. Curly pieces need a bit more care than a plain braid."
     },
     {
-      "slug": "box-braids", "name": "Box Braids", "title": "Box braids", "price": 160, "photo": 0, "featured": true,
+      "slug": "box-braids",
+      "name": "Box Braids",
+      "title": "Box braids",
+      "price": 160,
+      "photo": 0,
+      "featured": true,
       "short": "A timeless, versatile style with clean square parts and a polished finish.",
       "what": "Box braids are individual three-strand braids with square (\"box\") parts, made with added braiding hair. You choose the size, from small to jumbo, and the length, from shoulder to waist and beyond. They can be worn down, in a ponytail or in an updo.",
       "care": "Wrap your hair at night in a satin scarf or bonnet, moisturize your scalp regularly and avoid heavy products that build up at the roots."
     },
     {
-      "slug": "tribal-braids", "name": "Tribal Braids", "title": "Tribal braids", "price": 180, "photo": 2, "featured": true,
+      "slug": "tribal-braids",
+      "name": "Tribal Braids",
+      "title": "Tribal braids",
+      "price": 180,
+      "photo": 2,
+      "featured": true,
       "short": "Pattern-driven braiding with detail, symmetry and a bold finish.",
       "what": "Tribal braids, often inspired by Fulani styles, combine cornrows braided toward the face or the back with individual braids. They are known for their patterns, center parts and details such as beads or cuffs.",
       "care": "Protect the cornrow section at night with a satin scarf, keep the scalp moisturized and avoid tight hats that can lift the parts."
     },
     {
-      "slug": "braids", "name": "Braids", "title": "Classic braids", "price": 150, "photo": 4, "featured": false,
+      "slug": "braids",
+      "name": "Braids",
+      "title": "Classic braids",
+      "price": 150,
+      "photo": 4,
+      "featured": false,
       "short": "Classic protective braiding tailored to your preferred length and finish.",
       "what": "Classic individual braids made with added braiding hair, in the size, length and color you choose. A simple, reliable protective style that is easy to wear every day.",
       "care": "Wrap your hair at night, moisturize your scalp and gently clean around the parts to keep the style fresh."
     },
     {
-      "slug": "marley-twist", "name": "Marley Twist", "title": "Marley twists", "price": 180, "photo": 5, "featured": true,
+      "slug": "marley-twist",
+      "name": "Marley Twist",
+      "title": "Marley twists",
+      "price": 180,
+      "photo": 5,
+      "featured": true,
       "short": "Textured twists with a natural-looking finish and protective benefits.",
       "what": "Marley twists are two-strand twists made with Marley hair, a textured fiber that looks like natural, kinky hair. They are full, matte and light, and blend well with natural hair.",
       "care": "Sleep in a satin bonnet, moisturize the scalp, and gently palm-roll any frizz to keep the twists neat."
     },
     {
-      "slug": "kinky-twist", "name": "Kinky Twist", "title": "Kinky twists", "price": 200, "photo": 6, "featured": false,
+      "slug": "kinky-twist",
+      "name": "Kinky Twist",
+      "title": "Kinky twists",
+      "price": 200,
+      "photo": 6,
+      "featured": false,
       "short": "Textured twists for a full, natural protective style.",
       "what": "Kinky twists are two-strand twists made with textured hair that matches the look of natural hair. They give a full, voluminous result and come in many sizes and lengths.",
       "care": "Protect them at night with a satin bonnet and keep your scalp moisturized. A light mousse helps control frizz."
     },
     {
-      "slug": "crochet-braids", "name": "Crochet Braids", "title": "Crochet braids", "price": 110, "photo": 7, "featured": true,
+      "slug": "crochet-braids",
+      "name": "Crochet Braids",
+      "title": "Crochet braids",
+      "price": 110,
+      "photo": 7,
+      "featured": true,
       "short": "A versatile protective option designed for efficient installation and styling.",
       "what": "With crochet braids, your natural hair is cornrowed and pre-made curls, twists or locs are looped in with a crochet needle. The install is faster than individual braids and opens up many looks.",
       "care": "Keep the scalp clean and moisturized through the cornrows, and detangle curly crochet hair gently with your fingers."
     },
     {
-      "slug": "ghana-braids", "name": "Ghana Braids", "title": "Ghana braids", "price": 105, "photo": 8, "featured": true,
+      "slug": "ghana-braids",
+      "name": "Ghana Braids",
+      "title": "Ghana braids",
+      "price": 105,
+      "photo": 8,
+      "featured": true,
       "short": "Sleek feed-in braids with defined lines and flexible styling.",
       "what": "Ghana braids are cornrows that start small and get thicker as hair is fed in, giving a smooth, natural-looking line. They can go straight back or follow curved designs.",
       "care": "Wrap your hair at night, apply a light oil to the scalp between the rows and avoid heavy edge products."
     }
-  ]
+  ],
+  "whatsapp": "https://wa.me/14789600406?text=Hi%20Glamour%2C%20I%27d%20like%20to%20ask%20about%20a%20braiding%20style."
 }

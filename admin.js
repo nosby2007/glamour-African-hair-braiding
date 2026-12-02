@@ -49,7 +49,7 @@ function simpleRecord(type) {
   return (id, data) => {
     const card = document.createElement('article'); card.className = 'admin-card';
     const title = document.createElement('strong'); title.textContent = data.name || data.email || data.styleName || type;
-    const meta = document.createElement('p'); meta.textContent = [data.phone, data.email, data.service, data.preferredDate].filter(Boolean).join(' • ');
+    const meta = document.createElement('p'); meta.textContent = [data.phone, data.email, data.style && `Style: ${data.style}`, data.service, data.preferredDate].filter(Boolean).join(' • ');
     const message = document.createElement('p'); message.textContent = data.message || data.notes || data.imageUrl || '';
     card.append(title, meta, message); return card;
   };

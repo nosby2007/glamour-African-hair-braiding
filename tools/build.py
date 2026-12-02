@@ -31,12 +31,16 @@ ADDRESS = f"{S['street']}, {S['city']}, {S['state']} {S['zip']}"
 MAPS_DIR = "https://www.google.com/maps/dir/?api=1&destination=" + urllib.parse.quote(ADDRESS)
 MAP_EMBED = "https://www.google.com/maps?q=" + urllib.parse.quote(f"{S['name']}, {ADDRESS}") + "&output=embed"
 MIN_PRICE = min(s["price"] for s in S["styles"])
+WA = S["whatsapp"]
+BTN_WA = 'class="btn btn-line" target="_blank" rel="noopener"'
+BTN_WA_DARK = 'class="btn btn-line-dark" target="_blank" rel="noopener"'
 BTN_BOOK = 'class="btn btn-gold" target="_blank" rel="noopener"'
 ICON = {
     "phone": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
     "star": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3l6.2 3.7-1.6-7 5.4-4.7-7.1-.6L12 2 9.1 8.7 2 9.3l5.4 4.7-1.6 7z"/></svg>',
     "cal": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm12 8v10H5V10z"/></svg>',
+    "wa": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
     "msg": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg>',
 }
 
@@ -100,12 +104,14 @@ def footer():
     <div><h4>Visit</h4><ul class="contact-list">
       <li>{ICON['pin']}<a href="{MAPS_DIR}" target="_blank" rel="noopener">{e(S['street'])}<br>{e(S['city'])}, {S['state']} {S['zip']}</a></li>
       <li>{ICON['phone']}<a href="tel:{S['phoneE164']}">{S['phone']}</a></li>
+      <li>{ICON['wa']}<a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li>
       <li>{ICON['star']}<a href="{S['google']['profile']}" target="_blank" rel="noopener">{S['google']['rating']} on Google</a></li>
     </ul></div>
   </div>
   <div class="wrap footer-bottom"><p>© <span data-year></span> {e(S['name'])}. All rights reserved.</p><p><a href="admin.html">Salon admin</a></p></div>
 </footer>
-<div class="mobile-book"><a class="btn btn-gold" href="{book()}" target="_blank" rel="noopener">{ICON['cal']}Book now</a><a class="btn btn-line" href="tel:{S['phoneE164']}">{ICON['phone']}Call</a></div>
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{ICON['wa']}<span>WhatsApp us</span></a>
+<div class="mobile-book"><a class="btn btn-gold" href="{book()}" target="_blank" rel="noopener">{ICON['cal']}Book now</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON['wa']}WhatsApp</a><a class="btn btn-line btn-icon" href="tel:{S['phoneE164']}" aria-label="Call">{ICON['phone']}</a></div>
 <script src="script.js?v={V}"></script>
 <script type="module" src="app.js?v={V}"></script>
 </body>
@@ -130,11 +136,11 @@ def info_strip():
 
 
 FAQ = [
-    ("How do I book an appointment?", f"Tap <strong>Book appointment</strong> or <strong>Book this style</strong>, pick an open time and enter your name, email and mobile number. No account is needed. You can also call us at <a href=\"tel:{S['phoneE164']}\">{S['phone']}</a>."),
+    ("How do I book an appointment?", f"Tap <strong>Book appointment</strong> or <strong>Book this style</strong>, pick an open time and enter your name, email and mobile number. No account is needed. You can also message us on <a href=\"{S['whatsapp']}\">WhatsApp</a> or call <a href=\"tel:{S['phoneE164']}\">{S['phone']}</a> and we will book you in."),
     ("Will I get a confirmation and a reminder?", "Yes. You receive a confirmation right after booking and a reminder before your visit, by email and by text if you add your mobile number. Reply STOP to any text to stop texts."),
     ("How much will my style cost?", "Each style starts at the price shown. The final price depends on the size, length, fullness and any add-ons you choose, and we confirm it with you before we start."),
     ("How do I change or cancel my appointment?", f"Use the private link in your confirmation email. Online changes close a few hours before the appointment; after that, please call <a href=\"tel:{S['phoneE164']}\">{S['phone']}</a>."),
-    ("Can I bring a photo of the look I want?", "Absolutely. Bring your inspiration photo or add a note when you book, and we will talk through size, length and color before we start."),
+    ("Can I bring a photo of the look I want?", f"Absolutely. Send it to us on <a href=\"{S['whatsapp']}\">WhatsApp</a> before your visit, or bring it with you, and we will talk through size, length and color before we start."),
 ]
 
 
@@ -143,8 +149,8 @@ def faq_block(title="Questions before you book"):
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a.replace("<strong>", "").replace("</strong>", ""))}} for q, a in FAQ]}
     return f"""<section class="section" id="faq"><div class="wrap faq-layout">
-  <div><p class="eyebrow">Good to know</p><h2>{title}</h2><p class="lead">Anything else on your mind? Call us and we will help you choose.</p>
-  <a class="btn btn-line-dark" href="tel:{S['phoneE164']}">{ICON['phone']}{S['phone']}</a></div>
+  <div><p class="eyebrow">Good to know</p><h2>{title}</h2><p class="lead">Anything else on your mind? Message us on WhatsApp and we will get back to you.</p>
+  <a {BTN_WA_DARK} href="{WA}">{ICON['wa']}Chat on WhatsApp</a></div>
   <div class="faq-list">{items}</div>
 </div></section>""", ld
 
@@ -153,11 +159,13 @@ def cta_visit():
     return f"""<section class="section visit"><div class="wrap visit-grid">
   <div>
     <p class="eyebrow">Visit us</p><h2>Ready for your next style?</h2>
-    <p class="lead">Choose a style and a time online, or call and we will help you pick.</p>
-    <div class="actions"><a {BTN_BOOK} href="{book()}">Book appointment</a><a class="btn btn-line-dark" href="tel:{S['phoneE164']}">{ICON['phone']}Call the salon</a></div>
+    <p class="lead">Choose a style and a time online, or send us a WhatsApp message and we will help you pick.</p>
+    <div class="actions"><a {BTN_BOOK} href="{book()}">Book appointment</a><a {BTN_WA_DARK} href="{WA}">{ICON['wa']}Chat on WhatsApp</a></div>
     <ul class="contact-list dark">
       <li>{ICON['pin']}<a href="{MAPS_DIR}" target="_blank" rel="noopener">{e(ADDRESS)}</a></li>
       <li>{ICON['phone']}<a href="tel:{S['phoneE164']}">{S['phone']}</a></li>
+      <li>{ICON['wa']}<a href="{WA}" target="_blank" rel="noopener">WhatsApp {S['phone']}</a></li>
+      <li>{ICON['star']}<a href="{S['google']['profile']}" target="_blank" rel="noopener">{S['google']['rating']} on Google · see us on Maps</a></li>
       <li>{ICON['cal']}<span>Open times are shown live when you book</span></li>
     </ul>
   </div>
@@ -170,7 +178,7 @@ def salon_ld():
         "@context": "https://schema.org", "@type": "BeautySalon", "@id": S["base"] + "#salon", "name": S["name"], "url": S["base"],
         "image": photo(0, 1200), "telephone": S["phoneE164"], "priceRange": "$$",
         "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"], "addressRegion": S["state"], "postalCode": S["zip"], "addressCountry": "US"},
-        "areaServed": S["areas"], "sameAs": [S["google"]["profile"]],
+        "areaServed": S["areas"], "sameAs": [S["google"]["profile"], "https://www.google.com/maps/search/?api=1&query=Glamour+African+Hair+braiding+Perry+GA&query_place_id=ChIJ_YbvxpPh84gROfKMBHfpXgk"],
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": S["google"]["rating"], "reviewCount": S["google"]["count"]},
         "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": S["book"], "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]}, "result": {"@type": "Reservation", "name": "Hair braiding appointment"}},
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["title"], "url": S["base"] + page_url(s)}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": s["price"], "priceCurrency": "USD"}} for s in S["styles"]],
@@ -188,7 +196,7 @@ def build_index():
     <p class="eyebrow eyebrow-gold">African hair braiding in Perry, GA</p>
     <h1>Protective styles,<br><em>beautifully finished.</em></h1>
     <p class="hero-lead">Knotless, box braids, twists, crochet and more, braided with neat parts and even tension for clients across Perry and Middle Georgia.</p>
-    <div class="actions"><a {BTN_BOOK} href="{book()}">Book appointment</a><a class="btn btn-line" href="tel:{S['phoneE164']}">{ICON['phone']}Call {S['phone']}</a></div>
+    <div class="actions"><a {BTN_BOOK} href="{book()}">Book appointment</a><a {BTN_WA} href="{WA}">{ICON['wa']}Chat on WhatsApp</a></div>
     <a class="hero-rating" href="{S['google']['profile']}" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span><strong>{S['google']['rating']}</strong> on Google · {S['google']['count']} reviews</span></a>
   </div>
   <div class="hero-art"><div class="arch"><img src="{photo(0, 900)}" alt="Braided style by {e(S['name'])} in Perry, Georgia" fetchpriority="high"></div>
@@ -258,7 +266,7 @@ def build_services():
     body = f"""
 <section class="page-hero"><div class="wrap"><p class="eyebrow eyebrow-gold">Braiding services and prices in Perry, GA</p>
 <h1>Find your <em>next style</em></h1><p class="hero-lead">Every style starts from a base price that adjusts to the length, size and fullness you choose. Tap Book now on any style to pick a time.</p>
-<div class="actions"><a {BTN_BOOK} href="{book()}">Book appointment</a><a class="btn btn-line" href="tel:{S['phoneE164']}">{ICON['phone']}Ask us</a></div></div></section>
+<div class="actions"><a {BTN_BOOK} href="{book()}">Book appointment</a><a {BTN_WA} href="{WA}">{ICON['wa']}Ask us on WhatsApp</a></div></div></section>
 <section class="section"><div class="wrap"><div class="services-grid">{cards}</div>
 <div class="chips-block"><h2 class="h3">Learn more about our styles</h2><div class="chips">{chips}</div></div></div></section>
 {faq}
@@ -291,7 +299,7 @@ def build_style(s):
     <p class="eyebrow eyebrow-gold">{e(s['title'])} in Perry, GA</p>
     <h1>{e(s['title'])}, <em>done with care</em></h1>
     <p class="hero-lead">{e(s['short'])} Braided at our salon in {e(S['city'])}, GA.</p>
-    <div class="actions"><a {BTN_BOOK} href="{book(s)}">Book {e(s['title'].lower())}</a><a class="btn btn-line" href="tel:{S['phoneE164']}">{ICON['phone']}Call us</a></div>
+    <div class="actions"><a {BTN_BOOK} href="{book(s)}">Book {e(s['title'].lower())}</a><a {BTN_WA} href="{WA}">{ICON['wa']}Chat on WhatsApp</a></div>
   </div>
   <div class="hero-art"><div class="arch"><img src="{photo(s['photo'], 900)}" alt="{e(s['title'])} at {e(S['name'])}" fetchpriority="high"></div></div>
 </div></section>
@@ -302,7 +310,7 @@ def build_style(s):
 </div></section>
 <section class="section"><div class="wrap two-col">
   <div><h2>What are {e(s['title'].lower())}?</h2><p>{e(s['what'])}</p>
-  <p>Prices start at ${s['price']} and change with the size, length and fullness you choose. Not sure what to ask for? Bring a photo of the look you like, or call us.</p></div>
+  <p>Prices start at ${s['price']} and change with the size, length and fullness you choose. Not sure what to ask for? Send us a photo of the look you like on WhatsApp.</p></div>
   <div><h2>Caring for your style</h2><p>{e(s['care'])}</p>
   <p class="other"><strong>Other popular styles:</strong> {links}, or <a href="services.html">see all styles and prices</a>.</p>
   <a {BTN_BOOK} href="{book(s)}">Book this style</a></div>
@@ -340,8 +348,9 @@ def build_contact():
   <div class="contact-info">
     <div><h3>Visit</h3><p>{e(S['street'])}<br>{e(S['city'])}, {S['state']} {S['zip']}</p><a class="text-link" href="{MAPS_DIR}" target="_blank" rel="noopener">Get directions →</a></div>
     <div><h3>Call</h3><p><a href="tel:{S['phoneE164']}">{S['phone']}</a></p></div>
+    <div><h3>WhatsApp</h3><p>Send a photo of the style you want and we will help you choose.</p><a class="btn btn-line-dark btn-sm" href="{WA}" target="_blank" rel="noopener">{ICON['wa']}Chat on WhatsApp</a></div>
     <div><h3>Book</h3><p>See open times and book online in a minute.</p><a class="btn btn-gold btn-sm" href="{book()}" target="_blank" rel="noopener">Book appointment</a></div>
-    <div><h3>Reviews</h3><p>{S['google']['rating']} out of 5 on Google.</p><a class="text-link" href="{S['google']['review']}" target="_blank" rel="noopener">Write a Google review →</a></div>
+    <div><h3>Google</h3><p>{S['google']['rating']} out of 5 on Google.</p><a class="text-link" href="{S['google']['profile']}" target="_blank" rel="noopener">See us on Google Maps →</a><br><a class="text-link" href="{S['google']['review']}" target="_blank" rel="noopener">Write a Google review →</a></div>
   </div>
   <div class="card form-card"><h2>Send us a message</h2>
     <form id="contact-form" class="form-grid">
