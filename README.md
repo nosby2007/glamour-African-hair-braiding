@@ -24,7 +24,7 @@ Then visit http://localhost:8080.
 1. Replace gallery placeholders with original salon/client photos for which the business has permission.
 2. Confirm service prices and booking URL.
 3. Confirm business hours before adding `openingHoursSpecification` to schema.
-4. If the production domain changes, replace `https://glamourhair2024.com/` in `index.html`, `robots.txt`, and `sitemap.xml`.
+4. The site currently lives on GitHub Pages (`https://nosby2007.github.io/glamour-African-hair-braiding/`). When a custom domain is bought, replace that address in the canonical links of `index.html`, `services.html`, `styles.html`, the JSON-LD `url`, `robots.txt` and `sitemap.xml`, and add a `CNAME` file.
 5. Submit the sitemap in Google Search Console after deployment.
 
 ## Current business facts used
